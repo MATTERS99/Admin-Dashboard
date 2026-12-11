@@ -1,11 +1,24 @@
 * {
     margin: 0;
     padding: 0;
-    font-size:24px;
 }
 
-:root{
-    --main-color: white;
+:root {
+    --color1: #ffffff;
+    --color2: #E2E8F0;
+    --color3: #1992D4;
+    --shadow: #CBD5E1;
+    --main-font: "Roboto",  system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    --min-sidebar-font:1.4rem;
+    --max-sidebar-font:2rem;
+    --min-card-font:1.1rem;
+    --max-card-font:1.2rem;
+    --an-min-font:1rem;
+    
+}
+
+body{
+    font-family: var(--main-font);
 }
 
 .wrapper {
@@ -15,184 +28,307 @@
 
 }
 
-.wrapper>* {
-    border: 1px solid black;
-
+.Project,
+.Announcements,
+.Trend,
+.child3 > div p,
+.sidebar,
+.child2 :last-child,
+button,
+.Anno > div :first-child,
+.card >div:first-child{
+    font-weight: bold;
 }
+
+
+
+.Anno > div :nth-child(2){
+    font-size: var(--an-min-font);
+}
+.card >div:nth-child(2){
+    font-size: var(--min-card-font);
+    color:#636363;
+}
+.child3 > div p:last-child{
+    font-size: var(--max-sidebar-font);
+}
+.card >div:first-child,
+.Project,
+.Announcements,
+.Trend,
+.ch5 p,
+.Anno > div :first-child,
+.child2 :last-child,
+.child3 > div p:first-child
+{
+    font-size: var(--max-card-font);
+}
+button{
+    font-size:1.3rem;
+}
+
+
 img {
     height: 35px;
-    /* filter: brightness(0) invert(1); */
+    filter: brightness(0) invert(1);
 }
+
 .sidebar {
     grid-area: 1/1/3/2;
     min-height: 100vh;
+    background-color: var(--color3);
+    color:var(--color1);
     
-}
-.tabs,
-.tabs2 {
-    display: grid;
-    grid-template-columns: 1fr 4fr;
-    margin-top: 25%;
-    gap:10px;
-    align-items: center;
-}
-.sidebar > *{
-    margin-left: 45px;
-    
-}
-
-.header {
-    min-height: 15vh;
-    
-}
-.card{
-    border:1px solid black;
-    padding:15px;
-    min-height: 200px;
-    position: relative;
     
 
 }
-.card > div:last-child{
-    position: absolute;
-    right:15px;
-    bottom:25px;
-}
-.main {
-    min-height: 85vh;
-    display: grid;
-    grid-template-columns: 3fr 1fr;
-    gap:20px;
-    
-
-}
-
-
-
-.sidebar > div:first-child{
+.sidebar>div:first-child {
     display: grid;
     margin-top: 25px;
     grid-template-columns: 1fr 5fr;
     gap: 15px;
     align-items: center;
+    margin-left:39px;
+    font-size: var(--max-sidebar-font);
 }
-.child{
+
+.sidebar>div:first-child img{
+    height:55px;
+}
+
+.tabs,
+.tabs2 {
     display: grid;
-    grid-template-columns: 1fr 6fr;
+    grid-template-columns: 1fr 5fr;
+    margin-top: 25%;
+    gap: 10px;
+    align-items: center;
+    font-size: var(--min-sidebar-font);
+}
 
+.sidebar>* {
+    margin-left: 45px;
 
 }
 
-.ch1{
-    display: flex;
+.header {
+    min-height: 15vh;
+    box-shadow:  0 10px 10px var(--shadow);
+    z-index: 1;
+}
+
+.card {
     
-    column-gap:24%;
-    row-gap:50px;
-    flex-wrap:wrap;
+    padding: 50px;
+    min-height: 200px;
+    position: relative;
+    background-color: var(--color1);
+    border-radius: 10px;
+    border-left: 10px solid #F0B429;
+    box-shadow:  5px 10px 10px var(--shadow);
+
+
 }
-.ch2{
-    display: flex;
-    column-gap:45%;
-    row-gap:50px;
-    flex-wrap:wrap;
-    
+.card > div:last-child img{
+    filter:none;
 }
 
-.header :only-child{
+.card>div:last-child {
+    position: absolute;
+    right: 15px;
+    bottom: 25px;
+}
+
+.main {
+    min-height: 85vh;
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 20px;
+    background-color: var(--color2);
+    
+
+
+}
+
+
+.child {
+    display: grid;
+    grid-template-columns: 1fr 8fr;
+
+
+}
+.child img{
+    filter:none;
+}
+
+.ch1 {
     display: flex;
-    gap:25px;
+
+    column-gap: 35%;
+    row-gap: 50px;
+    flex-wrap: wrap;
+}
+
+.ch2 {
+    display: flex;
+    column-gap: 40%;
+    row-gap: 50px;
+    flex-wrap: wrap;
+
+}
+
+.header :only-child {
+    display: flex;
+    gap: 25px;
     flex-direction: column;
-    margin-top:15px;
+    margin-top: 15px;
     margin-left: 25px;
     margin-bottom: 5px;
 
-   
-}
-.child :nth-child(2){
-    border-radius: 5px;
-    border: 1px solid black;
-    width:600px;
-    height: 30px;
 
 }
-.child2{
+
+.child :nth-child(2) {
+    border-radius: 50px;
+    
+    width: 600px;
+    height: 30px;
+    background-color: var(--color2)
+
+
+}
+
+.child2 {
     display: grid;
     grid-template-columns: 1fr 1fr 2fr;
     align-items: center;
+
 }
-.child3{
+
+
+.child3 {
     display: grid;
     grid-template-columns: 1fr 3fr;
 }
-.child4{
+
+.child4 {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
-    gap:30px;
+    gap: 30px;
     align-items: center;
+   
 }
-.pl1{
-    height:50px;
-    width:50px;
+button{
+    background-color: var(--color3);
+    color: var(--color1);
+    appearance: none;
+    border: none;
+    border-radius: 90px;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+
+.pl1 {
+    height: 50px;
+    width: 50px;
     border-radius: 50%;
-    border: 1px solid black;
+    
     display: flex;
     justify-content: center;
     align-items: center;
+    font-weight: bold;
 }
+
 .pl2,
 .pl3,
 .pl4,
-.pl5{
+.pl5 {
     display: inline-flex;
-    height:35px;
-    width:35px;
+    height: 35px;
+    width: 35px;
     border-radius: 50%;
-    border: 1px solid black;
+    
     justify-content: center;
     align-items: center;
+    font-weight: bold;
+
 
 }
-.ch5{
+.pl2{
+    background-color: brown;
+}
+.pl1{
+    background-color: goldenrod;
+}
+.pl3{
+    background-color: goldenrod
+
+}
+.pl4{
+    background-color: rgb(87, 45, 172);
+}
+.pl5{
+    background-color: blanchedalmond;
+}
+.ch5 {
     display: grid;
     grid-template-columns: 1fr 3fr;
-    gap:15px 0px;
-    padding:20px;
-    border: 1px solid black;
-    align-items: start;
+    gap: 15px 0px;
+    padding: 30px;
     
+    align-items: start;
+
 }
-.ch3 > *{
+
+.ch3>* {
     margin-left: 25px;
 }
 
-.ch3 > div:nth-child(3){
-    
+.ch3>div:nth-child(3) {
+
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap:30px;
+    gap: 30px;
     margin-bottom: 50px;
-    
-    
+
+
 }
-.ch4 > div:nth-child(4){
-    margin-top:20px;
+
+.ch4>div:nth-child(4) {
+    margin-top: 20px;
     /* margin-bottom: ; */
 
 }
-.Anno{
-    padding:20px;
-    border: 1px solid black;
+
+.Anno {
+    padding: 40px;
+    
 }
 
-.Anno,
-.ch5{
-    margin-right: 25px;
+.Anno > div.no{
+    width:100%;
+    background-color:grey;
+    height: 2px;
+
 }
+    
+
+
+.Anno,
+.ch5 {
+    margin-right: 25px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow:  5px 10px 10px var(--shadow);
+}
+
 .Trend,
 .Announcements,
-.Project{
-    margin-bottom:10px;
+.Project {
+    margin-bottom: 10px;
 }
-.ch5{
+
+.ch5 {
     margin-bottom: 15px;
 }
