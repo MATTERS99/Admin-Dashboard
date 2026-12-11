@@ -9,13 +9,14 @@
     --color3: #1992D4;
     --shadow: #CBD5E1;
     --main-font: "Roboto",  system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-    --min-sidebar-font:1.4rem;
-    --max-sidebar-font:2rem;
-    --min-card-font:1.1rem;
-    --max-card-font:1.2rem;
-    --an-min-font:1rem;
+    
+    --max-sidebar-font:clamp(1.1rem,1.66vw,2rem);
+    --min-card-font:clamp(1rem,1.1vw,1.4rem);
+    --max-card-font:clamp(1.1rem,1.2vw,1.5rem);
+    --an-font:clamp(1rem,1.08vw,1.rem);
     
 }
+
 
 body{
     font-family: var(--main-font);
@@ -23,7 +24,7 @@ body{
 
 .wrapper {
     display: grid;
-    grid-template-columns: 1fr 4fr;
+    grid-template-columns: 1fr minmax(0,4fr);
 
 
 }
@@ -44,6 +45,7 @@ button,
 
 .Anno > div :nth-child(2){
     font-size: var(--an-min-font);
+    color:#636363
 }
 .card >div:nth-child(2){
     font-size: var(--min-card-font);
@@ -62,6 +64,7 @@ button,
 .child3 > div p:first-child
 {
     font-size: var(--max-card-font);
+    
 }
 button{
     font-size:1.3rem;
@@ -103,7 +106,7 @@ img {
     margin-top: 25%;
     gap: 10px;
     align-items: center;
-    font-size: var(--min-sidebar-font);
+    font-size: var(--min-card-font);
 }
 
 .sidebar>* {
@@ -129,7 +132,8 @@ img {
 
 
 }
-.card > div:last-child img{
+.card > div:last-child img,
+.child2 img{
     filter:none;
 }
 
@@ -153,47 +157,21 @@ img {
 
 .child {
     display: grid;
-    grid-template-columns: 1fr 8fr;
-
-
-}
-.child img{
-    filter:none;
-}
-
-.ch1 {
-    display: flex;
-
-    column-gap: 35%;
-    row-gap: 50px;
-    flex-wrap: wrap;
-}
-
-.ch2 {
-    display: flex;
-    column-gap: 40%;
-    row-gap: 50px;
-    flex-wrap: wrap;
-
-}
-
-.header :only-child {
-    display: flex;
-    gap: 25px;
-    flex-direction: column;
-    margin-top: 15px;
-    margin-left: 25px;
-    margin-bottom: 5px;
-
-
-}
-
-.child :nth-child(2) {
-    border-radius: 50px;
+    grid-template-columns: auto minmax(0,1fr);
+    flex:1 1 600px;
     
-    width: 600px;
+    gap:30px;
+    
+}
+
+
+ .child :nth-child(2) {
+    border-radius: 50px;
+    width:100%;
+    max-width: 600px;
+    
     height: 30px;
-    background-color: var(--color2)
+    background-color: var(--color2);
 
 
 }
@@ -202,13 +180,47 @@ img {
     display: grid;
     grid-template-columns: 1fr 1fr 2fr;
     align-items: center;
+    
+
+}
+.child img{
+    filter:none;
+}
+.ch1 {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap:30px;
 
 }
 
 
+
+
+
+.ch2 {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+}
+
+
+.header :only-child {
+    display: flex;
+    gap: 25px;
+    flex-direction: column;
+    margin:15px 25px 5px;
+
+
+}
+
+
+
 .child3 {
     display: grid;
-    grid-template-columns: 1fr 3fr;
+    grid-template-columns: auto minmax(0,1fr);
+    gap:30px;
 }
 
 .child4 {
